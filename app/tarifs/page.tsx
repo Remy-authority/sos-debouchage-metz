@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Info, Phone } from 'lucide-react'
+import { Info } from 'lucide-react'
 import tarifs from '@/content/tarifs.json'
 import { enParagraphes } from '@/lib/text'
 import { siteConfig } from '@/config/site.config'
 import { buildMetadata } from '@/lib/seo'
+import { Bloc1Page } from '@/components/sections/Bloc1Page'
+import { bloc1Tarifs } from '@/lib/bloc1'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Button } from '@/components/ui/Button'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
 import { SourceNote, type Source } from '@/components/ui/SourceNote'
 import { Faq } from '@/components/ui/Faq'
@@ -55,59 +55,27 @@ export default function TarifsPage() {
 
   return (
     <>
+      <Bloc1Page page={bloc1Tarifs(tarifs.chiffresCles[0])} />
+
       <Breadcrumbs
+        sousBloc1
         items={[
           { name: 'Accueil', path: '/' },
           { name: 'Tarifs', path: '/tarifs' },
         ]}
       />
 
-      {/* ── Bloc 1 : H1 et photo de couverture du métier ── */}
-      <section className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-16 lg:py-20">
-        <div aria-hidden="true" className="bg-grid absolute inset-0 hidden lg:block" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
-          <div className="text-center lg:col-span-7 lg:text-left">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-400">
-              Tarifs {siteConfig.tradeShort.toLowerCase()} · {siteConfig.city}
-            </p>
-            <h1 className="mt-5 text-4xl leading-[1.1] text-sand-50 md:text-5xl lg:text-[3.25rem]">
-              {tarifs.h1}
-            </h1>
+      {/* Le texte d'ouverture (auparavant dans l'en-tête sombre), puis les trois chiffres clés. */}
+      <section className="bg-sand-50 py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
+          <div className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-sand-700 lg:text-left">
             {enParagraphes(tarifs.intro).map((p, i) => (
-              <p key={i} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-sand-200 lg:mx-0">
+              <p key={i} className={i === 0 ? undefined : 'mt-5'}>
                 {p}
               </p>
             ))}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Button href={`tel:${siteConfig.phone}`} variant="accent" size="lg">
-                <Phone size={18} strokeWidth={2.5} />
-                {siteConfig.phoneDisplay}
-              </Button>
-              <Button href="#appel" variant="ghost" size="lg">
-                Décrire ma situation
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Button>
-            </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-panel border border-brand-400/20 shadow-card lg:aspect-[4/3]">
-              <Image
-                src={tarifs.image}
-                alt={tarifs.imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 460px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <article className="bg-sand-50 py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <AnimatedSection>
+          <AnimatedSection className="mt-10">
             <div className="space-y-3 rounded-card border-l-4 border-accent-500 bg-white px-6 py-5 text-center text-base leading-relaxed text-sand-700 shadow-card lg:text-left lg:text-lg">
               {enParagraphes(tarifs.introSuite).map((p, i) => (
                 <p key={i}>{p}</p>
@@ -133,9 +101,13 @@ export default function TarifsPage() {
             </div>
             <SourceNote items={chiffresSources} className="mt-4 text-center lg:text-left" />
           </AnimatedSection>
+        </div>
+      </section>
 
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
           {/* ── Tableaux poste par poste ── */}
-          <AnimatedSection className="mt-16">
+          <AnimatedSection>
             <h2 className="text-center text-3xl lg:text-left">Le prix poste par poste</h2>
             <p className="mt-4 text-center leading-relaxed text-sand-600 lg:text-left">
               Fourchettes nationales publiées par des guides de prix, reprises telles
@@ -197,8 +169,13 @@ export default function TarifsPage() {
             })}
           </div>
 
+        </div>
+      </section>
+
+      <section className="bg-sand-50 py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
           {/* ── Majoration horaire ── */}
-          <AnimatedSection className="mt-16 rounded-card border border-accent-400/30 bg-accent-500/5 p-7 lg:p-9">
+          <AnimatedSection className="rounded-card border border-accent-400/30 bg-accent-500/5 p-7 lg:p-9">
             <h2 className="flex flex-col items-center gap-3 text-center text-2xl lg:flex-row lg:items-start lg:text-left">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] bg-accent-500/15 text-accent-600">
                 <Info size={20} />
@@ -216,8 +193,13 @@ export default function TarifsPage() {
             />
           </AnimatedSection>
 
+        </div>
+      </section>
+
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
           {/* ── Ce qui fait varier le prix ── */}
-          <AnimatedSection className="mt-16">
+          <AnimatedSection>
             <h2 className="text-center text-3xl lg:text-left">{tarifs.variations.heading}</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {tarifs.variations.items.map((item) => (
@@ -232,8 +214,13 @@ export default function TarifsPage() {
             </div>
           </AnimatedSection>
 
+        </div>
+      </section>
+
+      <section className="bg-sand-50 py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
           {/* ── Notre façon d'annoncer le prix ── */}
-          <AnimatedSection className="mt-16">
+          <AnimatedSection>
             <h2 className="text-center text-3xl lg:text-left">{tarifs.engagement.heading}</h2>
             <div className="mt-5 space-y-4 text-center leading-relaxed text-sand-700 lg:text-left">
               {tarifs.engagement.body.map((p) => (
@@ -257,8 +244,13 @@ export default function TarifsPage() {
             </p>
           </AnimatedSection>
 
+        </div>
+      </section>
+
+      <section className="bg-white py-12 lg:py-20">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
           {/* ── Toutes les sources, en clair ── */}
-          <AnimatedSection className="mt-14 rounded-card border border-sand-200 bg-sand-100/70 p-6">
+          <AnimatedSection className="rounded-card border border-sand-200 bg-sand-100/70 p-6">
             <h2 className="text-center text-base font-semibold uppercase tracking-[0.14em] text-sand-600 lg:text-left">
               D&apos;où viennent ces chiffres
             </h2>
@@ -275,15 +267,17 @@ export default function TarifsPage() {
             </p>
           </AnimatedSection>
         </div>
-      </article>
+      </section>
 
       <Faq
+        compact
         items={tarifs.faq}
         eyebrow="Prix et devis"
         subtitle={`Ce qu'on nous demande le plus souvent avant de faire intervenir quelqu'un sur une canalisation à ${siteConfig.city}.`}
       />
 
       <CtaBanner
+        compact
         title={
           <>
             Un prix, avant

@@ -1,5 +1,25 @@
 # tasks/todo.md — SOS Débouchage Metz
 
+## 01/12/2026 : BLOC 1 DE L'ACCUEIL PARTOUT (kickoff Rémy 30/11), branche `bloc1-partout`, rien sur main sans GO
+Durée prévue : 1,5 jour (début 01/12 22 h, fin visée 03/12 midi, heure de Paris).
+État avant (01/12) : haut des zones, prestations, Tarifs = bandeau sombre, titre, paragraphe, bouton 09, petite photo à droite ;
+formulaire à 83-91 % de la page ; seul texte fermé = la FAQ (3 à 6 volets, déjà en bas) ; note AVANT 5/10.
+Search Console 90 j : zones 786 vues 2 clics, prestations 118 vues 2 clics, Tarifs 15 vues 1 clic, accueil 218 vues 8 clics.
+Expressions à garder (90 j, 5 vues ou 1 clic) : scratchpad gsc90 → recopiées ici :
+marly : débouchage canalisation marly 95, wc bouché marly 80, débouchage marly 52, débouchage wc marly 22, débouchage canalisation rémilly 8 ;
+woippy : débouchage canalisation woippy 68, plombier woippy 29 ; marange-silvange : plombier marange-silvange 59, debarras 10, débouchage canalisation talange 9 ;
+montigny : débouchage canalisation montigny-lès-metz 36, debouchage canalisation metz 10 ; moulins : débouchage canalisation moulins 13, plombier moulins-lès-metz 8 ;
+ars : assainissement metz 6, réhabilitation de canalisation metz 5 ; ban-saint-martin : debarras 7 ; longeville : debouchage canalisation metz 5 ;
+services : bac à graisse bouché 6 (bac), debouchage canalisation metz 5-6 (curage, wc).
+Photos : 1 184 à 1 400 px, agrandies en local Real-ESRGAN (gratuit), tel ~2 700 px / ordi 2 880 px.
+- [ ] A. Zones : bloc 1 de l'accueil en props (titre, phrase, photo), même formulaire, cartes prestations, texte d'aujourd'hui mot pour mot
+- [ ] B. Prestations : même bloc 1, rythme (2 blocs texte max sans visuel, fonds alternés, 48 px au téléphone), FAQ seule en bas
+- [ ] C. Tarifs : même bloc 1 (fourchette déjà sourcée), prix en vrai texte, liens #R46 inchangés
+- [ ] D. Corps des zones : photos = LA prestation, espacements
+- [ ] Contrôles : netteté, audit-design 11-12, check-texte, Lighthouse 3 passes, curl des expressions, footprint --depuis origin/main, captures 4 largeurs
+- [ ] Relecture à froid (1 sous-agent Opus), aperçu + GO
+- [ ] Après GO : curl 200, Rank OS travaux + capture + tâche cochée, indexation, ETAT, check-fin-de-site www
+
 ## 06/11/2026 : articles à 7 par semaine (GO Rémy 05/11) : FAIT
 - [x] Data Search Console, calendrier 93 brouillons, doublons et articles de ville traités
 - [x] Rédaction, relecture à froid de 10 (6 corrigés), anti-copie CODE 0

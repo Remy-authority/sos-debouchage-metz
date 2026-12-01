@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
 import { notFound } from 'next/navigation'
-import { Building2, Euro, MapPin, Phone, Ruler, Users } from 'lucide-react'
+import { Building2, Euro, Ruler, Users } from 'lucide-react'
 import { getServices, getZone, getZones } from '@/lib/content'
 import { buildMetadata, jsonLdScript, zoneJsonLd } from '@/lib/seo'
 import { enParagraphes } from '@/lib/text'
-import { siteConfig } from '@/config/site.config'
+import { Bloc1Page } from '@/components/sections/Bloc1Page'
+import { Services } from '@/components/sections/Services'
+import { bloc1Zone } from '@/lib/bloc1'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
-import { Button } from '@/components/ui/Button'
 import { Faq } from '@/components/ui/Faq'
 import { CtaBanner } from '@/components/ui/CtaBanner'
 import { AnimatedSection } from '@/components/ui/AnimatedSection'
@@ -35,17 +33,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 /**
- * Image de tête : UNIQUE par commune, câblée sur son slug (public/zones/<slug>.jpg).
- * Repli générique (logique template N+1) : si le visuel dédié n'a pas encore été
- * produit pour une nouvelle commune, on retombe sur une image de secours existante
- * plutôt que d'afficher une image cassée au build.
+ * Bande n° i (sur n) du corps : fonds alternés, 48 px au téléphone entre deux blocs (#R61). Comptés
+ * depuis la fin : la dernière bande est blanche, la FAQ (crème) ne colle jamais une bande crème.
  */
-const HERO_FALLBACK = '/zones/zone-rue.jpg'
-
-function getHeroSrc(slug: string): string {
-  const dedicated = `/zones/${slug}.jpg`
-  const existsOnDisk = existsSync(join(process.cwd(), 'public', 'zones', `${slug}.jpg`))
-  return existsOnDisk ? dedicated : HERO_FALLBACK
+function bande(i: number, n: number) {
+  return `${(n - 1 - i) % 2 === 0 ? 'bg-white' : 'bg-sand-50'} py-12 lg:py-20`
 }
 
 export default function ZonePage({ params }: { params: { slug: string } }) {
@@ -53,10 +45,10 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
   if (!zone) notFound()
 
   const zones = getZones()
-  const hero = getHeroSrc(zone.slug)
+  const services = getServices()
 
   // Maillage : les prestations les plus probables sur une commune résidentielle.
-  const mainServices = getServices()
+  const mainServices = services
     .filter((s) =>
       [
         'urgence-debouchage-canalisation',
@@ -67,6 +59,10 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
     )
     .slice(0, 4)
 
+  // Bandes du corps après les blocs de texte : prestations, prix, communes voisines.
+  const apres = zone.blocks.length + 1
+  const nbBandes = zone.blocks.length + (zone.neighbours.length > 0 ? 4 : 3)
+
   return (
     <>
       <script
@@ -74,7 +70,10 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(zoneJsonLd(zone)) }}
       />
 
+      <Bloc1Page page={bloc1Zone(zone)} />
+
       <Breadcrumbs
+        sousBloc1
         items={[
           { name: 'Accueil', path: '/' },
           { name: "Zones d'intervention", path: '/zones' },
@@ -82,49 +81,21 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
         ]}
       />
 
-      <section className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-16 lg:py-20">
-        <div aria-hidden="true" className="bg-grid absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12 lg:px-10">
-          <div className="text-center lg:col-span-7 lg:text-left">
-            <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent-400 lg:justify-start">
-              <MapPin size={16} />
-              {zone.name} · {zone.postalCode}
-            </p>
-            <h1 className="mt-5 text-4xl leading-[1.1] text-sand-50 md:text-5xl">{zone.h1}</h1>
+      <Services services={services} compact />
+
+      {/* Le texte d'ouverture de la commune (auparavant dans l'en-tête), puis ses repères locaux :
+          chiffres relevés à l'API Géo (INSEE, La Poste), source et date citées sous le bloc. */}
+      <section className={bande(0, nbBandes)}>
+        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+          <div className="prose-content text-center lg:text-left">
             {enParagraphes(zone.intro).map((p, i) => (
-              <p key={i} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-sand-200 lg:mx-0">
+              <p key={i} className={i === 0 ? '!mt-0' : undefined}>
                 {p}
               </p>
             ))}
-            <div className="mt-8">
-              <Button href={`tel:${siteConfig.phone}`} variant="accent" size="lg">
-                <Phone size={18} strokeWidth={2.5} />
-                {siteConfig.phoneDisplay}
-              </Button>
-            </div>
           </div>
-
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-panel border border-brand-400/20 shadow-card">
-              <Image
-                src={hero}
-                alt={`${siteConfig.trade} à ${zone.name}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 460px, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <article className="bg-sand-50 py-16 lg:py-24">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10">
-          {/* Repères locaux : chiffres relevés à l'API Géo (INSEE, La Poste), source
-              et date citées sous le bloc. Aucun chiffre sans sa source. */}
           {zone.reperes && (
-            <AnimatedSection className="mb-14">
+            <AnimatedSection className="mt-10">
               <div className="rounded-panel border border-sand-200 bg-white p-6 shadow-card lg:p-8">
                 <h2 className="text-center text-xl text-ink-900 lg:text-left">
                   {zone.name} en quelques repères
@@ -157,13 +128,20 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
             </AnimatedSection>
           )}
 
-          <div className="prose-content space-y-10">
-            {zone.blocks.map((b) => (
-              <ServiceBlock key={b.heading} block={b} />
-            ))}
-          </div>
+        </div>
+      </section>
 
-          <AnimatedSection className="mt-16">
+      {zone.blocks.map((b, i) => (
+        <div key={b.heading} className={bande(i + 1, nbBandes)}>
+          <div className="prose-content mx-auto max-w-3xl px-6 lg:px-10 text-center lg:text-left [&_h2:first-child]:mt-0 [&_ol]:text-left">
+            <ServiceBlock block={b} />
+          </div>
+        </div>
+      ))}
+
+      <section className={bande(apres, nbBandes)}>
+        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+          <AnimatedSection>
             <h2 className="text-center text-2xl lg:text-left">Nos prestations à {zone.name}</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {mainServices.map((s) => (
@@ -183,8 +161,12 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
               ))}
             </ul>
           </AnimatedSection>
+        </div>
+      </section>
 
-          <AnimatedSection className="mt-14">
+      <section className={bande(apres + 1, nbBandes)}>
+        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+          <AnimatedSection>
             <div className="rounded-panel border border-brand-600/20 bg-brand-600/5 p-6 text-center lg:p-8 lg:text-left">
               <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-[3px] bg-brand-600 text-white lg:mx-0">
                 <Euro size={20} />
@@ -206,8 +188,13 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
             </div>
           </AnimatedSection>
 
-          {zone.neighbours.length > 0 && (
-            <AnimatedSection className="mt-14">
+        </div>
+      </section>
+
+      {zone.neighbours.length > 0 && (
+        <section className={bande(apres + 2, nbBandes)}>
+          <div className="mx-auto max-w-3xl px-6 lg:px-10">
+            <AnimatedSection>
               <h2 className="text-center text-2xl lg:text-left">Communes limitrophes desservies</h2>
               <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
                 {zone.neighbours.map((n) => {
@@ -231,13 +218,14 @@ export default function ZonePage({ params }: { params: { slug: string } }) {
                 })}
               </ul>
             </AnimatedSection>
-          )}
-        </div>
-      </article>
+          </div>
+        </section>
+      )}
 
-      <Faq items={zone.faq} eyebrow={zone.name} />
+      <Faq items={zone.faq} eyebrow={zone.name} compact />
 
       <CtaBanner
+        compact
         title={`Canalisation bouchée à ${zone.name}\u00a0?`}
         subtitle={`Nous intervenons à ${zone.name}. Trois questions, et nous rappelons avec le prix.`}
       />

@@ -6,9 +6,16 @@ import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
  * Fil d'Ariane posé sous le header fixe, sur le fond crème. Émet aussi le
  * BreadcrumbList JSON-LD correspondant.
  */
-export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+export function Breadcrumbs({
+  items,
+  sousBloc1 = false,
+}: {
+  items: { name: string; path: string }[]
+  /** Posé sous un bloc 1 (pages zones, prestations, Tarifs) : pas de marge pour l'en-tête fixe. */
+  sousBloc1?: boolean
+}) {
   return (
-    <nav aria-label="Fil d'Ariane" className="border-b border-sand-200 bg-sand-100/70 pt-24 lg:pt-28">
+    <nav aria-label="Fil d'Ariane" className={`border-b border-sand-200 bg-sand-100/70 ${sousBloc1 ? '' : 'pt-24 lg:pt-28'}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(items)) }}

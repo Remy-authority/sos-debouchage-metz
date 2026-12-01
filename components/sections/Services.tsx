@@ -11,11 +11,12 @@ import type { Service } from '@/lib/content'
  * un lien vers sa page dédiée, porte d'entrée du maillage interne. 4 colonnes sur ordinateur,
  * 2 sur téléphone (photo et nom seuls, la phrase reste sur la page de la prestation).
  */
-export function Services({ services }: { services: Service[] }) {
+export function Services({ services, compact = false }: { services: Service[]; compact?: boolean }) {
+  // compact : pages zones (02/12/2026), 48 px de marge au téléphone entre deux blocs (#R61).
   return (
     <section
       id="prestations"
-      className="noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 py-20 lg:py-28"
+      className={`noise-overlay relative overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 ${compact ? 'py-12 lg:py-20' : 'py-20 lg:py-28'}`}
       aria-labelledby="prestations-title"
     >
       <div aria-hidden="true" className="bg-grid absolute inset-0" />

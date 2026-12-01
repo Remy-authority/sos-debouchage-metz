@@ -14,12 +14,15 @@ import { siteConfig } from '@/config/site.config'
 export function CtaBanner({
   title,
   subtitle,
+  compact = false,
 }: {
   title?: ReactNode
   subtitle?: ReactNode
+  /** Pages zones, prestations et Tarifs (02/12/2026) : 48 px au téléphone entre deux blocs (#R61). */
+  compact?: boolean
 }) {
   return (
-    <section id="appel" aria-labelledby="appel-titre" className="bg-sand-100 py-16 lg:py-24">
+    <section id="appel" aria-labelledby="appel-titre" className={`bg-sand-100 ${compact ? 'py-12 lg:py-24' : 'py-16 lg:py-24'}`}>
       <div className="mx-auto grid max-w-7xl items-stretch gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:px-10">
         <AnimatedSection className="text-center lg:flex lg:flex-col lg:items-start lg:justify-center lg:text-left">
           <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-accent-600">

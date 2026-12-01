@@ -15,18 +15,21 @@ export function Faq({
   title,
   eyebrow = 'FAQ',
   subtitle,
+  compact = false,
 }: {
   items: FaqItem[]
   title?: ReactNode
   eyebrow?: string
   subtitle?: string
+  /** Pages zones, prestations et Tarifs (02/12/2026) : 48 px au téléphone entre deux blocs (#R61). */
+  compact?: boolean
 }) {
   if (!items?.length) return null
 
   return (
     <section
       id="faq"
-      className="relative bg-gradient-to-b from-sand-50 to-sand-100 py-24 lg:py-32"
+      className={`relative bg-gradient-to-b from-sand-50 to-sand-100 ${compact ? 'py-12 lg:py-24' : 'py-24 lg:py-32'}`}
       aria-labelledby="faq-title"
     >
       <script
