@@ -4,7 +4,9 @@ import { breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
 
 /**
  * Fil d'Ariane posé sous le header fixe, sur le fond crème. Émet aussi le
- * BreadcrumbList JSON-LD correspondant.
+ * BreadcrumbList JSON-LD correspondant. Liens sans préchargement (02/12/2026) : sous le bloc 1, le
+ * fil tombe en bas du premier écran et préchargeait l'accueil et la liste pendant le premier
+ * affichage (vitesse mobile).
  */
 export function Breadcrumbs({
   items,
@@ -31,7 +33,7 @@ export function Breadcrumbs({
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.path} className="transition-colors hover:text-brand-600">
+                <Link href={item.path} prefetch={false} className="transition-colors hover:text-brand-600">
                   {item.name}
                 </Link>
               )}
