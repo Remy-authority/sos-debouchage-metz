@@ -16,8 +16,9 @@ Photos : 1 184 à 1 400 px, agrandies en local Real-ESRGAN (gratuit), tel ~2 700
 - [x] B. Prestations : même bloc 1, rythme (2 blocs texte max sans visuel, fonds alternés, 48 px au téléphone), FAQ seule en bas
 - [x] C. Tarifs : même bloc 1 (fourchette déjà sourcée), prix en vrai texte, liens #R46 inchangés
 - [x] D. Corps des zones : photos = LA prestation, espacements
-- [ ] Contrôles : netteté, audit-design 11-12, check-texte, Lighthouse 3 passes, curl des expressions, footprint --depuis origin/main, captures 4 largeurs
-- [ ] Relecture à froid (1 sous-agent Opus), aperçu + GO
+- [x] Contrôles : netteté, audit-design 11-12, check-texte, Lighthouse 3 passes, curl des expressions, footprint --depuis origin/main, captures 4 largeurs (01/12, ancrés au commit 7dac42a)
+- [x] Relecture à froid (1 sous-agent Opus, claude-opus-5-5) : 0 bloquant ; sur-titres d'origine remis, grandes photos sous 400 Ko (7dac42a)
+- [ ] GO de Rémy sur l'aperçu q1gj7oy4n
 - [ ] Après GO : curl 200, Rank OS travaux + capture + tâche cochée, indexation, ETAT, check-fin-de-site www
 
 ## 06/11/2026 : articles à 7 par semaine (GO Rémy 05/11) : FAIT
