@@ -1,7 +1,20 @@
 # ETAT.md — Journal de bord SOS Débouchage Metz
 
 > Mémoire du projet. Chaque session lit ce fichier en arrivant et le met à jour avant de finir.
-> Dernière mise à jour : 2026-12-01 (bloc 1 de l'accueil sur zones, prestations et Tarifs, GO Rémy 01/12).
+> Dernière mise à jour : 2026-12-02 (4 photos de prestation refaites, validées par Rémy, en ligne c47104a).
+
+---
+
+## 📍 02/12/2026 : 4 PHOTOS DE PRESTATION REFAITES (Rémy « validé, validé », en ligne main c47104a)
+
+- Relecture de Rémy : évier (siphons incohérents), regard (rond sous plaque carrée), bac à graisse (dans le sol),
+  colonne (main qui sort du mur) refaites ; curage et caméra jugées moyennes, gardées ; évier : bonde un peu petite, gardée (Rémy).
+- 17 tirages fal.ai (Seedream, bac à graisse en nano-banana-pro), 0,57 $ ; chaque photo relue en zoom (quarts puis élément clé).
+- Nouveaux noms `public/services/<slug>-v2.jpg` (cache) ; `lib/bloc1.ts` et `scripts/photos-bloc1.py` prennent le nom du tirage ;
+  bloc 1 régénéré (colonne recadrée au téléphone, centre 0,58) ; anciennes photos supprimées.
+- En ligne : curl 200 sur les 4 pages et les photos -v2 ; `check-fin-de-site.py` CODE 0 « OK : contrôle SEO et GEO complet,
+  aucun défaut » (c47104a). Footprint sans objet (aucun texte changé). Rank OS : entrée du 01/12 complétée (cockpit 0b5cbeee).
+- Reste possible, non commandé : les 4 photos du milieu des pages de prestation (corps-*) ont le même genre de défauts (~0,30 $).
 
 ---
 
