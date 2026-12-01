@@ -14,6 +14,7 @@ en local (Real-ESRGAN x4, gratuit), UNE passe par photo, puis :
 
 Usage : ESRGAN=~/outils/realesrgan/realesrgan-ncnn-vulkan python3 scripts/photos-bloc1.py [noms…]
         python3 scripts/photos-bloc1.py --legeres (versions légères seules, sans agrandissement)
+        python3 scripts/photos-bloc1.py --plafond (grandes versions ramenées sous 400 Ko, sans agrandissement)
         environ 40 secondes par photo, 15 minutes en tout ; CODE 0 si tout est écrit.
 """
 import json, os, subprocess, sys, tempfile
@@ -21,7 +22,7 @@ from glob import glob
 from PIL import Image, ImageFilter
 
 ESRGAN = os.path.expanduser(os.environ.get("ESRGAN", ""))
-if sys.argv[1:] != ["--legeres"] and not os.access(ESRGAN, os.X_OK):
+if sys.argv[1:] not in (["--legeres"], ["--plafond"]) and not os.access(ESRGAN, os.X_OK):
     print("ECHEC : variable ESRGAN absente ou binaire introuvable (voir l'usage en tête du script)")
     sys.exit(2)
 HAUTEUR_TEL, RAPPORT = 2412, 1.12
@@ -67,13 +68,28 @@ def legere(sortie, chemin):
                 return
 
 
+PLAFOND = 400_000  # octets, pour toutes les autres versions
+# 02/12 (relecture à froid) : à 86 de qualité sans plafond, la photo du regard pesait 1,97 Mo au
+# téléphone et 1,86 Mo sur ordinateur (herbe très fine). Qualité baissée par paliers, puis un flou
+# léger (0,5 puis 0,8 px sur 2 880, soit 0,4 px à l'écran : invisible, vérifié à l'œil le 02/12).
+
+
+def plafonner(sortie, chemin):
+    for flou, qualites in ((0, (86, 80, 75, 70, 65, 60)), (0.5, (60, 50)), (0.8, (60, 50, 45, 40))):
+        image = sortie.filter(ImageFilter.GaussianBlur(flou)) if flou else sortie
+        for q in qualites:
+            image.save(chemin, "WEBP", quality=q, method=6)
+            if os.path.getsize(chemin) <= PLAFOND:
+                return
+
+
 def ecrire(im, dossier, nom, largeur):
     sortie = im.resize((largeur, round(largeur * im.size[1] / im.size[0])), Image.LANCZOS)
     chemin = os.path.join(racine, "public", "bloc1", dossier, f"{nom}-{largeur}.webp")
     if dossier == "tel" and largeur == min(LARGEURS_TEL):
         legere(sortie, chemin)
     else:
-        sortie.save(chemin, "WEBP", quality=86, method=6)
+        plafonner(sortie, chemin)
     return sortie.size
 
 
@@ -84,6 +100,18 @@ if choix == ["--legeres"]:
         print(f"{nom:42} {os.path.getsize(os.path.join(racine, 'public', 'bloc1', 'tel', f'{nom}-{min(LARGEURS_TEL)}.webp')) // 1000} Ko")
     print(f"OK : {len(PHOTOS)} versions légères réécrites")
     sys.exit(0)
+
+
+if choix == ["--plafond"]:
+    for chemin in sorted(glob(os.path.join(racine, "public", "bloc1", "*", "*.webp"))):
+        if chemin.endswith(f"-{min(LARGEURS_TEL)}.webp") and "/tel/" in chemin or os.path.getsize(chemin) <= PLAFOND:
+            continue
+        avant = os.path.getsize(chemin)
+        plafonner(Image.open(chemin).convert("RGB"), chemin)
+        print(f"{os.path.relpath(chemin, racine):70} {avant // 1000} -> {os.path.getsize(chemin) // 1000} Ko")
+    trop = [c for c in glob(os.path.join(racine, "public", "bloc1", "*", "*.webp")) if os.path.getsize(c) > PLAFOND]
+    print(f"ECHEC : {len(trop)} photo(s) au-dessus du plafond" if trop else "OK : grandes versions sous le plafond")
+    sys.exit(1 if trop else 0)
 
 
 faits = 0

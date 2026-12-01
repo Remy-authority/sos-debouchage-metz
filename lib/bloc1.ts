@@ -49,7 +49,8 @@ const SURTITRE = `SOS canalisation bouchée à ${siteConfig.city}`
 export function bloc1Zone(zone: Zone): Bloc1 {
   const r = zone.reperes
   return {
-    surtitre: `SOS canalisation bouchée · ${zone.name}`,
+    // Sur-titre d'origine de la page (main), gardé mot pour mot.
+    surtitre: `${zone.name} · ${zone.postalCode}`,
     titre: titreDeuxLignes(zone.slug, zone.h1),
     // Le repère sourcé de la commune (geo.api.gouv.fr), déjà affiché plus bas sur la page.
     phrase: r ? `${zone.name}, ${r.epci} : ${r.population} sur ${r.surface}.` : zone.intro.split('. ')[0] + '.',
@@ -69,7 +70,8 @@ export function bloc1Service(service: Service): Bloc1 {
 
 export function bloc1Tarifs(chiffre: { valeur: string; libelle: string }): Bloc1 {
   return {
-    surtitre: `Tarifs du débouchage à ${siteConfig.city}`,
+    // Sur-titre d'origine de la page (main), gardé mot pour mot.
+    surtitre: `Tarifs ${siteConfig.tradeShort.toLowerCase()} · ${siteConfig.city}`,
     titre: titreDeuxLignes('tarifs', ''),
     phrase: `${chiffre.libelle} : ${chiffre.valeur}.`,
     photo: { nom: 'tarifs', alt: "Siphon chromé démonté au-dessus d'un seau, bouchon de dépôts gris" },
