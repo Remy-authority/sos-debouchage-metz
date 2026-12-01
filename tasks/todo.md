@@ -18,8 +18,9 @@ Photos : 1 184 à 1 400 px, agrandies en local Real-ESRGAN (gratuit), tel ~2 700
 - [x] D. Corps des zones : photos = LA prestation, espacements
 - [x] Contrôles : netteté, audit-design 11-12, check-texte, Lighthouse 3 passes, curl des expressions, footprint --depuis origin/main, captures 4 largeurs (01/12, ancrés au commit 7dac42a)
 - [x] Relecture à froid (1 sous-agent Opus, claude-opus-5-5) : 0 bloquant ; sur-titres d'origine remis, grandes photos sous 400 Ko (7dac42a)
-- [ ] GO de Rémy sur l'aperçu q1gj7oy4n
-- [ ] Après GO : curl 200, Rank OS travaux + capture + tâche cochée, indexation, ETAT, check-fin-de-site www
+- [x] GO de Rémy sur l'aperçu q1gj7oy4n (01/12, « Oui parfait vas y »)
+- [x] Après GO : curl 200, Rank OS travaux + capture + tâche cochée (cockpit f948329b), 3 prestations à l'indexation, ETAT, check-fin-de-site www CODE 0 (2eefe4b)
+- [ ] 15/12 : mesurer les formulaires commencés (14 jours) sur zones, prestations, Tarifs
 
 ## 06/11/2026 : articles à 7 par semaine (GO Rémy 05/11) : FAIT
 - [x] Data Search Console, calendrier 93 brouillons, doublons et articles de ville traités

@@ -1,7 +1,25 @@
 # ETAT.md — Journal de bord SOS Débouchage Metz
 
 > Mémoire du projet. Chaque session lit ce fichier en arrivant et le met à jour avant de finir.
-> Dernière mise à jour : 2026-11-22 (atelier affiché, note Google, carte 40 km, GO Rémy 22/11).
+> Dernière mise à jour : 2026-12-01 (bloc 1 de l'accueil sur zones, prestations et Tarifs, GO Rémy 01/12).
+
+---
+
+## 📍 01/12/2026 : BLOC 1 PARTOUT (kickoff 30/11, GO Rémy 01/12 « Oui parfait vas y », en ligne main 2eefe4b)
+
+- Bloc 1 de l'accueil (photo plein cadre, LeadForm ecran1 inchangé) sur les 12 communes, 8 prestations et /tarifs
+  (`lib/bloc1.ts`, `components/sections/Bloc1Page.tsx`). Texte ouvert, une seule FAQ en bas, blocs espacés.
+- URL, titles, descriptions et H1 inchangés ; sur-titres d'origine gardés (zones « Ville · CP », Tarifs) ; aucune page coupée.
+- Photos : celles du site agrandies sur le Mac (Real-ESRGAN, 0 €), `scripts/photos-bloc1.py` ; grandes versions
+  sous 400 Ko (`--plafond`), légères du téléphone sous 60 Ko (`--legeres`). /tarifs prend la photo du siphon.
+- Relecture à froid (sous-agent Opus 5.5) : 0 bloquant ; sur-titres et poids des photos corrigés (7dac42a).
+- Contrôles 7dac42a : netteté, points 11 et 12, texte (21 pages), expressions Search Console, vitesse (2 points
+  perdus au pire, max 3) CODE 0. Footprint : seul ECHEC sur les brouillons 191 et 185, antérieurs, content/ intact.
+- En ligne : curl 200 avec les vrais titres ; `check-fin-de-site.py www.sos-debouchage-metz.fr` CODE 0 « OK :
+  contrôle SEO et GEO complet, aucun défaut » (2eefe4b). Champs, corps envoyé et tri partenaires intouchés, aucune demande test.
+- Rank OS (cockpit f948329b) : entrée travaux (5 → 8), tâche U-bloc1-partout cochée, capture refaite ; indexation :
+  les 3 prestations non indexées (évier, regard, colonne) ; l'accueil, inchangé, n'y va pas.
+- MESURE le 15/12 : formulaires commencés sur 14 jours, zones, prestations et Tarifs.
 
 ---
 
