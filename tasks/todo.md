@@ -12,10 +12,10 @@ montigny : débouchage canalisation montigny-lès-metz 36, debouchage canalisati
 ars : assainissement metz 6, réhabilitation de canalisation metz 5 ; ban-saint-martin : debarras 7 ; longeville : debouchage canalisation metz 5 ;
 services : bac à graisse bouché 6 (bac), debouchage canalisation metz 5-6 (curage, wc).
 Photos : 1 184 à 1 400 px, agrandies en local Real-ESRGAN (gratuit), tel ~2 700 px / ordi 2 880 px.
-- [ ] A. Zones : bloc 1 de l'accueil en props (titre, phrase, photo), même formulaire, cartes prestations, texte d'aujourd'hui mot pour mot
-- [ ] B. Prestations : même bloc 1, rythme (2 blocs texte max sans visuel, fonds alternés, 48 px au téléphone), FAQ seule en bas
-- [ ] C. Tarifs : même bloc 1 (fourchette déjà sourcée), prix en vrai texte, liens #R46 inchangés
-- [ ] D. Corps des zones : photos = LA prestation, espacements
+- [x] A. Zones (02/12, commit 6351e8c) : bloc 1 de l'accueil en props (titre, phrase, photo), même formulaire, cartes prestations, texte d'aujourd'hui mot pour mot
+- [x] B. Prestations : même bloc 1, rythme (2 blocs texte max sans visuel, fonds alternés, 48 px au téléphone), FAQ seule en bas
+- [x] C. Tarifs : même bloc 1 (fourchette déjà sourcée), prix en vrai texte, liens #R46 inchangés
+- [x] D. Corps des zones : photos = LA prestation, espacements
 - [ ] Contrôles : netteté, audit-design 11-12, check-texte, Lighthouse 3 passes, curl des expressions, footprint --depuis origin/main, captures 4 largeurs
 - [ ] Relecture à froid (1 sous-agent Opus), aperçu + GO
 - [ ] Après GO : curl 200, Rank OS travaux + capture + tâche cochée, indexation, ETAT, check-fin-de-site www

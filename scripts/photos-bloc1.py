@@ -13,14 +13,15 @@ en local (Real-ESRGAN x4, gratuit), UNE passe par photo, puis :
     public/bloc1/ordi/<nom>-2880.webp et <nom>-1600.webp.
 
 Usage : ESRGAN=~/outils/realesrgan/realesrgan-ncnn-vulkan python3 scripts/photos-bloc1.py [noms…]
+        python3 scripts/photos-bloc1.py --legeres (versions légères seules, sans agrandissement)
         environ 40 secondes par photo, 15 minutes en tout ; CODE 0 si tout est écrit.
 """
 import json, os, subprocess, sys, tempfile
 from glob import glob
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ESRGAN = os.path.expanduser(os.environ.get("ESRGAN", ""))
-if not os.access(ESRGAN, os.X_OK):
+if sys.argv[1:] != ["--legeres"] and not os.access(ESRGAN, os.X_OK):
     print("ECHEC : variable ESRGAN absente ou binaire introuvable (voir l'usage en tête du script)")
     sys.exit(2)
 HAUTEUR_TEL, RAPPORT = 2412, 1.12
@@ -51,10 +52,38 @@ def agrandir(im):
         return Image.open(x4).convert("RGB")
 
 
+LEGER_MAX = 60_000  # octets : la version légère du téléphone est le premier affichage (vitesse mobile)
+# 02/12 : à 86 de qualité, la légère pesait jusqu'à 411 Ko (regard) et coûtait 11 points de vitesse
+# mobile (Lighthouse, aperçu contre production). Elle ne reste à l'écran que le temps du chargement :
+# qualité baissée par paliers, puis un léger flou (grain de la photo) si elle dépasse encore 60 Ko.
+# Reprise sans tout refaire : python3 scripts/photos-bloc1.py --legeres (recalcule depuis les 2700).
+
+
+def legere(sortie, chemin):
+    for image in (sortie, sortie.filter(ImageFilter.GaussianBlur(1))):
+        for q in (80, 70, 60, 50, 40):
+            image.save(chemin, "WEBP", quality=q, method=6)
+            if os.path.getsize(chemin) <= LEGER_MAX:
+                return
+
+
 def ecrire(im, dossier, nom, largeur):
     sortie = im.resize((largeur, round(largeur * im.size[1] / im.size[0])), Image.LANCZOS)
-    sortie.save(os.path.join(racine, "public", "bloc1", dossier, f"{nom}-{largeur}.webp"), "WEBP", quality=86, method=6)
+    chemin = os.path.join(racine, "public", "bloc1", dossier, f"{nom}-{largeur}.webp")
+    if dossier == "tel" and largeur == min(LARGEURS_TEL):
+        legere(sortie, chemin)
+    else:
+        sortie.save(chemin, "WEBP", quality=86, method=6)
     return sortie.size
+
+
+if choix == ["--legeres"]:
+    for nom in PHOTOS:
+        nette = Image.open(os.path.join(racine, "public", "bloc1", "tel", f"{nom}-{max(LARGEURS_TEL)}.webp")).convert("RGB")
+        ecrire(nette, "tel", nom, min(LARGEURS_TEL))
+        print(f"{nom:42} {os.path.getsize(os.path.join(racine, 'public', 'bloc1', 'tel', f'{nom}-{min(LARGEURS_TEL)}.webp')) // 1000} Ko")
+    print(f"OK : {len(PHOTOS)} versions légères réécrites")
+    sys.exit(0)
 
 
 faits = 0
