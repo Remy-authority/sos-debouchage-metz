@@ -14,7 +14,7 @@
   bloc 1 régénéré (colonne recadrée au téléphone, centre 0,58) ; anciennes photos supprimées.
 - En ligne : curl 200 sur les 4 pages et les photos -v2 ; `check-fin-de-site.py` CODE 0 « OK : contrôle SEO et GEO complet,
   aucun défaut » (c47104a). Footprint sans objet (aucun texte changé). Rank OS : entrée du 01/12 complétée (cockpit 0b5cbeee).
-- Reste possible, non commandé : les 4 photos du milieu des pages de prestation (corps-*) ont le même genre de défauts (~0,30 $).
+- 02/12 : les 4 photos du milieu des pages de prestation (évier, regard, bac à graisse, colonne) refaites en -v2, GO Rémy, en ligne (merge 94c47a3). Coût réel 1,47 $ (annoncé 0,30 $ : le modèle bon marché refaisait des erreurs de plomberie, passage au modèle pro). Textes alternatifs réécrits. check-footprint non applicable (il ne mesure pas les textes alternatifs). check-fin-de-site.py CODE 0, « OK : contrôle SEO et GEO complet, aucun défaut ».
 
 ---
 
