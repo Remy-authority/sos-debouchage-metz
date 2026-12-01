@@ -31,12 +31,16 @@ LARGEURS_TEL, LARGEURS_ORDI = (2700, 1200), (2880, 1600)
 racine = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # nom servi : (tirage dans public/, centre du sujet en fraction de la largeur)
 PHOTOS = {}
+# 02/12 : sujet décalé à droite (plombier et machine), la bande du téléphone le suit
+CENTRES = {"debouchage-colonne-immeuble-copropriete-v2": 0.58}
 for f in sorted(glob(os.path.join(racine, "content", "zones", "*.json"))):
     slug = json.load(open(f))["slug"]
     PHOTOS[slug] = (f"zones/{slug}.jpg", 0.5)
 for f in sorted(glob(os.path.join(racine, "content", "services", "*.json"))):
     d = json.load(open(f))
-    PHOTOS[d["slug"]] = (d["image"].lstrip("/"), 0.5)
+    # nom servi = nom du tirage (lib/bloc1.ts) : une photo refaite (-v2) change de nom, le cache ne sert pas l'ancienne
+    nom = os.path.splitext(os.path.basename(d["image"]))[0]
+    PHOTOS[nom] = (d["image"].lstrip("/"), CENTRES.get(nom, 0.5))
 PHOTOS["tarifs"] = ("zones/zone-siphon.jpg", 0.55)
 
 choix = sys.argv[1:] or list(PHOTOS)

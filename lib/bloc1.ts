@@ -64,7 +64,8 @@ export function bloc1Service(service: Service): Bloc1 {
     titre: titreDeuxLignes(service.slug, service.h1),
     // La phrase de la carte de la prestation (accueil), courte : deux lignes à 320 px.
     phrase: service.carte ?? service.intro.split('. ')[0] + '.',
-    photo: { nom: service.slug, alt: service.h1 },
+    // Nom = celui du tirage (photo refaite = -v2, nouveau nom de fichier, sinon le cache sert l'ancienne).
+    photo: { nom: service.image ? service.image.split('/').pop()!.replace(/\.jpg$/, '') : service.slug, alt: service.h1 },
   }
 }
 
